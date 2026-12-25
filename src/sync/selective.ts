@@ -249,6 +249,10 @@ export function createSyncFilter(opts: SyncFilterOptions): SyncFilter {
 	const isExcluded = (path: string, isDir = false): boolean => {
 		const p = normalize(path);
 		if (p === "") return true;
+		// Android 相册屏蔽文件（2026-12-25）：全库唯一放行的隐藏文件。
+		// 手机端相册（MediaStore）会扫 vault 里所有 jpg/png；根目录有 .nomedia 才不进相册。
+		// 只认 vault 根这一份，其他隐藏文件（.obsidian/.trash/…）照旧排除。
+		if (p === ".nomedia") return false;
 		// 库外文件（file:/...、file:C:/...）不是 vault 相对路径：扫描、对账、Base out_of_scope 共用。
 		if (isExternalPath(p)) return true;
 		for (const pattern of DEFAULT_EXCLUDES) {

@@ -104,6 +104,12 @@ describe("文件类型白名单（官方扩展名清单）", () => {
 	});
 
 	it("其余类型关闭时排除无扩展名文件，开启后放行", () => {
+		// Android 相册屏蔽文件：根目录 .nomedia 放行（其他隐藏文件仍排除）
+		expect(filter().isExcluded(".nomedia")).toBe(false);
+		expect(filter({ selective: { other: false } }).isExcluded(".nomedia")).toBe(false);
+		expect(filter().isExcluded(".hidden.md")).toBe(true);
+		expect(filter().isExcluded(".trash/old.md")).toBe(true);
+		expect(filter().isExcluded("sub/.nomedia")).toBe(true);
 		expect(filter().isExcluded("script.sh")).toBe(true);
 		expect(filter({ selective: { other: true } }).isExcluded("script.sh")).toBe(false);
 	});

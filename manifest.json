@@ -1,7 +1,7 @@
 {
 	"id": "yys-sync",
 	"name": "YYS Sync",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"minAppVersion": "1.13.0",
 	"description": "Sync notes across devices with optional end-to-end encryption, version history, conflict merging, and conflict copies.",
 	"author": "Leo Yu",
