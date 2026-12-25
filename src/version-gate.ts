@@ -69,7 +69,7 @@ export class VersionGateModal extends Modal {
 			this.containerEl.addEventListener("click", this.blockBackdrop, true);
 		}
 		const forced = this.options.mode === "force";
-		this.setTitle(forced ? "请升级 Pickpen Sync" : "Pickpen Sync 有新版本");
+		this.setTitle(forced ? "请升级 Shen Sync" : "Shen Sync 有新版本");
 		this.contentEl.createDiv({
 			cls: "pickpen-version-message",
 			text: forced

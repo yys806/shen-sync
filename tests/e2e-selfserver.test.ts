@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawn, type ChildProcess } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 
-import { App, TFile, TFolder, normalizePath, setRequestUrlHandler } from "obsidian";
+import { App, TFile, TFolder, normalizePath } from "obsidian";
 
 import { AuthManager } from "../src/auth";
 import { RemoteClient } from "../src/remote-connect";
@@ -185,7 +185,7 @@ interface Device {
   pluginDir: string;
 }
 
-function makeDevice(dir: string, settings: PluginSettings, onHead?: (h: never) => void): Device {
+function makeDevice(dir: string, settings: PluginSettings, onHead?: (h: unknown) => void): Device {
   fs.mkdirSync(path.join(dir, ".obsidian/plugins/pickpen-self"), { recursive: true });
   const app = makeFakeApp(dir);
   const plugin = { app, manifest: { dir: ".obsidian/plugins/pickpen-self", id: "pickpen-self" } } as never;
@@ -254,7 +254,8 @@ describe("pickpen-self server e2e", () => {
 
   beforeAll(async () => {
     // 直传直下走 requestUrl：测试环境把它桥到真实 fetch
-    (setRequestUrlHandler as (h: unknown) => void)(async (param: { url: string; method?: string; body?: unknown; headers?: Record<string, string> }) => {
+    const obsidianMod = (await import("obsidian")) as unknown as { setRequestUrlHandler?: (h: unknown) => void };
+    obsidianMod.setRequestUrlHandler?.(async (param: { url: string; method?: string; body?: unknown; headers?: Record<string, string> }) => {
       const resp = await fetch(param.url, {
         method: param.method || "GET",
         body: param.body as BodyInit | undefined,
@@ -271,7 +272,7 @@ describe("pickpen-self server e2e", () => {
       return { status: resp.status, arrayBuffer: buf, text, json, headers: Object.fromEntries(resp.headers.entries()) };
     });
     dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "pickpen-e2e-"));
-    child = spawn(process.execPath, [path.resolve(process.cwd(), "../server/dist/server.mjs")], {
+    child = spawn(process.execPath, [process.env.PICKPEN_SERVER_BUNDLE || "D:/hermes/group/资产管理/code/pickpen-clone/server/dist/server.mjs"], {
       env: { ...process.env, DATA_DIR: dataDir, PORT: String(PORT), PUBLIC_URL: `http://127.0.0.1:${PORT}` },
       stdio: ["ignore", "pipe", "pipe"],
     });

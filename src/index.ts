@@ -344,7 +344,7 @@ export default class PickpenPlugin extends Plugin {
 			}
 			this.onSyncButtonClick();
 		});
-		this.addRibbonIcon(PICKPEN_ICON_ID, "Pickpen Sync 设置", () => {
+		this.addRibbonIcon(PICKPEN_ICON_ID, "Shen Sync 设置", () => {
 			this.settingTab.openInSystemSettings();
 		});
 		syncState.onChange(() => this.updateRibbon());
@@ -377,7 +377,7 @@ export default class PickpenPlugin extends Plugin {
 			void this.onLayoutReady().catch((err) => reportError("layout", err));
 		});
 
-		debugLog.info("[pickpen] Pickpen Sync 插件已加载");
+		debugLog.info("[pickpen] Shen Sync 插件已加载");
 	}
 
 	private async onLayoutReady(): Promise<void> {
@@ -1484,7 +1484,7 @@ export default class PickpenPlugin extends Plugin {
 		await this.baseStore.flush();
 		// 卸载前尽力发一次：队列已持久化，移动端进程被杀时下次启动会补报。
 		errorReporter.dispose();
-		debugLog.info("[pickpen] Pickpen Sync 插件已卸载");
+		debugLog.info("[pickpen] Shen Sync 插件已卸载");
 		debugLog.setEnabled(false);
 	}
 }

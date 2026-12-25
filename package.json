@@ -1,6 +1,6 @@
 {
-	"name": "pickpen-plugin",
-	"version": "1.8.3",
+	"name": "ob-sync",
+	"version": "1.0.0",
 	"private": true,
 	"type": "module",
 	"scripts": {

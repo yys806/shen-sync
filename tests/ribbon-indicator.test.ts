@@ -24,25 +24,25 @@ const labelInput = (patch: Partial<RibbonLabelInput> = {}): RibbonLabelInput => 
 
 describe("ribbonLabel 冲突副本提示", () => {
 	it("有冲突副本时报数，且不再显示「已全部同步」以免盖掉待处理项", () => {
-		expect(ribbonLabel(labelInput({ conflictCount: 2 }))).toBe("Pickpen Sync：2 个冲突副本待处理");
+		expect(ribbonLabel(labelInput({ conflictCount: 2 }))).toBe("Shen Sync：2 个冲突副本待处理");
 	});
 	it("与未同步文件并存时两个都报，顺序为先副本后未同步", () => {
 		expect(ribbonLabel(labelInput({ conflictCount: 1, blockedCount: 2 }))).toBe(
-			"Pickpen Sync：1 个冲突副本待处理 ｜ 2 个文件未同步",
+			"Shen Sync：1 个冲突副本待处理 ｜ 2 个文件未同步",
 		);
 	});
 	it("无冲突副本时维持原样（完成态仍显示已全部同步）", () => {
-		expect(ribbonLabel(labelInput({}))).toBe("Pickpen Sync：已全部同步");
+		expect(ribbonLabel(labelInput({}))).toBe("Shen Sync：已全部同步");
 	});
 });
 
 describe("ribbonLabel 本地待同步提示", () => {
 	it("有本地改动尚未到远端时报数，且不再显示「已全部同步」", () => {
-		expect(ribbonLabel(labelInput({ pendingCount: 3 }))).toBe("Pickpen Sync：3 项本地改动待同步");
+		expect(ribbonLabel(labelInput({ pendingCount: 3 }))).toBe("Shen Sync：3 项本地改动待同步");
 	});
 	it("与未同步文件并存时两个都报，顺序为先未同步后待同步", () => {
 		expect(ribbonLabel(labelInput({ blockedCount: 1, pendingCount: 2 }))).toBe(
-			"Pickpen Sync：1 个文件未同步 ｜ 2 项本地改动待同步",
+			"Shen Sync：1 个文件未同步 ｜ 2 项本地改动待同步",
 		);
 	});
 });
@@ -50,12 +50,12 @@ describe("ribbonLabel 本地待同步提示", () => {
 describe("ribbonLabel 自动同步关闭", () => {
 	it("完成态不再显示「已全部同步」，改为提示点击同步", () => {
 		expect(ribbonLabel(labelInput({ autoSyncEnabled: false }))).toBe(
-			"Pickpen Sync：自动同步已关闭，点击同步",
+			"Shen Sync：自动同步已关闭，点击同步",
 		);
 	});
 	it("有本地改动时同时报待同步", () => {
 		expect(ribbonLabel(labelInput({ autoSyncEnabled: false, pendingCount: 2 }))).toBe(
-			"Pickpen Sync：2 项本地改动待同步 ｜ 自动同步已关闭，点击同步",
+			"Shen Sync：2 项本地改动待同步 ｜ 自动同步已关闭，点击同步",
 		);
 	});
 });
@@ -119,19 +119,19 @@ describe("Ribbon 徽标", () => {
 		expect(ribbon.badges).toHaveLength(2);
 	});
 
-	it("只匹配 Obsidian 动态生成的 Pickpen Sync 菜单项", () => {
+	it("只匹配 Obsidian 动态生成的 Shen Sync 菜单项", () => {
 		const item = (title: string) => ({
 			querySelector: () => ({ textContent: title }),
 		}) as unknown as Element;
-		expect(isSyncRibbonMenuItem(item(" Pickpen Sync "))).toBe(true);
-		expect(isSyncRibbonMenuItem(item("Pickpen Sync设置"))).toBe(false);
+		expect(isSyncRibbonMenuItem(item(" Shen Sync "))).toBe(true);
+		expect(isSyncRibbonMenuItem(item("Shen Sync设置"))).toBe(false);
 	});
 });
 
 describe("Ribbon 文案", () => {
 	it("未登录时提示开始设置，绝不显示「已全部同步」", () => {
 		const label = ribbonLabel(labelInput({ stage: "login", allSynced: true }));
-		expect(label).toBe("Pickpen Sync：未登录，点击开始设置");
+		expect(label).toBe("Shen Sync：未登录，点击开始设置");
 		expect(label).not.toContain("已全部同步");
 	});
 
@@ -140,7 +140,7 @@ describe("Ribbon 文案", () => {
 	});
 
 	it("已配置且无异常时显示已全部同步", () => {
-		expect(ribbonLabel(labelInput())).toBe("Pickpen Sync：已全部同步");
+		expect(ribbonLabel(labelInput())).toBe("Shen Sync：已全部同步");
 	});
 
 	it("保留最后同步时间与未同步数量", () => {
@@ -168,6 +168,6 @@ describe("Ribbon 文案", () => {
 	});
 
 	it("无任何状态时只显示插件名", () => {
-		expect(ribbonLabel(labelInput({ allSynced: false }))).toBe("Pickpen Sync");
+		expect(ribbonLabel(labelInput({ allSynced: false }))).toBe("Shen Sync");
 	});
 });

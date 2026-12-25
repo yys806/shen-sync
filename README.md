@@ -1,46 +1,35 @@
-# Pickpen Sync
+# Shen Sync
 
-Pickpen Sync 是一款本地优先的 Obsidian 云同步插件。
+Obsidian 多设备同步插件（`id: ob-sync`）。基于 [Pickpen Sync](https://github.com/recurengine/pickpen)（MIT）改造：同步内核、端到端加密、冲突合并、历史版本全部沿用，订阅/付费相关功能已移除，云端指向自建服务器。
 
-## 常见问题
+## 功能
 
-### 安装时提示 No appropriate version found
+- 桌面端 / 移动端多设备快照同步，自动检测本地与远端改动
+- 端到端加密（新建仓库默认开启）：内容、文件名与目录名在本机加密后再上传，服务端只保存密文；仓库密码不上传，忘记无法恢复
+- 智能冲突合并：两端改同一篇笔记先做行级合并，只有真正改到同一处才保留冲突副本
+- 版本历史、已删除文件恢复、同步历史与逐文件变更
+- 选择性同步：按文件类型、排除文件夹、配置文件分类（`.obsidian` 部分配置）
+- 一个账号可管理多个远端仓库；本地 Vault 始终保留可直接使用的工作副本
 
-这说明你当前的 Obsidian 版本低于插件要求的最低版本（1.13.0）。请先把 Obsidian 升级到 1.13.0 或更高版本，再重新安装本插件：
+## 使用
 
-- 桌面端：在 `设置 → 通用 → 检查更新` 中更新，或前往 [Obsidian 官网](https://obsidian.md/download) 下载最新版
-- 移动端：在应用商店更新，或从官网下载安装包覆盖安装
+1. 安装并启用本插件，打开设置 → **Shen Sync**
+2. 输入邮箱 → 获取验证码（邮箱收 6 位验证码）→ 登录（首次登录自动注册）
+3. 绑定仓库 → 新建仓库（默认开启端到端加密，需设置仓库密码）→ 等待首次同步完成
 
-升级完成后，回到 `设置 → 第三方插件` 重新安装或启用 Pickpen Sync 即可。
+> 本插件连接的是自建同步服务（`https://skill-chat.cn/pickpen/api`）。服务端只保存密文与元数据；账号采用邮箱白名单制，未授权邮箱无法登录。
 
-## 主要功能
+## 开发
 
-- 在桌面端和移动端之间同步 Vault 文件，自动检测本地及远端改动。
-- 中国网络友好：服务面向国内网络环境优化，无需额外网络工具即可使用。
-- 两端修改同一篇笔记时先做行级自动合并，只有真正改到同一处才保留冲突副本，双方内容都不会丢。
-- 待处理的冲突会在同步回执、Ribbon 提示与设置页状态卡片上提示，并可一键跳转。
-- 查看和恢复单个文件的历史版本。
-- 一个账号可管理多个远端仓库。
-- 新建仓库默认开启端到端加密（可按需关闭）：内容、文件名与目录名在本机加密后再上传，服务端只保存密文；仓库密码不上传、不与账号绑定。
-- 本地 Obsidian Vault 始终保留可直接使用的工作副本。
+```bash
+npm install
+npm run build        # 生产构建 → main.js
+npm test             # 单元测试（vitest）
+npm run typecheck    # tsc --noEmit
+```
 
-## 重要服务与数据说明
+目录：`src/` 插件源码（`src/sync/` 同步内核、`src/crypto/` 端到端加密、`src/gen/proto/` Connect gRPC-Web 协议代码），`config/` 环境配置（`prod.ts` 为线上地址）。
 
-- 使用 Pickpen Sync 必须登录账号，邮箱验证码用于登录和注册。
-- 新建仓库默认开启端到端加密；手动关闭加密的仓库在服务端以明文存储，开启端到端加密后服务端只保存密文。仓库密码不会离开你的设备，也不与账号绑定——忘记密码后内容无法被任何人恢复，包括我们。
-- 服务提供有额度限制的免费方案；付费方案可获得更多存储空间与能力，具体条款以[官网价格页](https://www.pickpen.net/pricing)和结账页为准。
-- 打开“关于与反馈”区域时，插件会从 `rrecurengine.com` 加载客服二维码图片。
-- 插件不含客户端统计分析、广告、行为追踪或自更新代码。发生未捕获异常或同步/网络失败时，默认发送最小化的错误诊断信息（不含文件内容、文件名、仓库名、邮箱或令牌），可在“设置 → 诊断”中关闭，诊断信息最长保留 90 天。点击“邮件反馈”只会在本地生成邮件草稿，发送前可自行检查或删除。
+## 许可
 
-完整的数据处理说明见[隐私政策](PRIVACY.md)。
-
-## 支持与许可
-
-- 官网：[www.pickpen.net](https://www.pickpen.net)
-- 邮箱：[pickpen@rrecurengine.com](mailto:pickpen@rrecurengine.com)
-- 许可证：[MIT](LICENSE)
-- 第三方软件仍遵循其各自许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-
-如需人工支持，可扫描下方二维码添加工程师微信：
-
-<img src="https://rrecurengine.com/images/pickpen-contact.jpg" alt="Pickpen 客服微信二维码" width="260">
+MIT，见 [LICENSE](LICENSE)。原项目版权归 Pickpen 所有（Copyright (c) 2026 Pickpen）；第三方依赖许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。隐私说明见 [PRIVACY.md](PRIVACY.md)。

@@ -24,45 +24,13 @@ function indexText(groups: SettingDefinitionGroup[]): string {
 describe("设置页分区", () => {
 	it("分区顺序：同步区紧随账号区，且全局只有一个「同步」", () => {
 		const headings = sectionGroups().map((g) => g.heading);
-		expect(headings).toEqual([
-			"账号和仓库",
-			"同步",
-			"当前订阅",
-			"订阅方案",
-			"邀请",
-			"兑换码",
-			"福利码",
-			"诊断",
-			"关于与反馈",
-		]);
+		expect(headings).toEqual(["账号和仓库", "同步", "诊断", "关于与反馈"]);
 	});
 
-	it("福利码入口由活动开关控制：分组声明常驻，可见性走 visible 谓词", () => {
-		const benefit = sectionGroups().find((g) => g.heading === "福利码");
-		expect(benefit).toBeDefined();
-		const visible = benefit?.visible;
-		// 必须是函数而不是恒 true：改死就等于绕过服务端下发的活动开关（见 benefit-state）
-		expect(typeof visible).toBe("function");
-		// 未获知活动状态（测试环境无登录态）时入口必须隐藏
-		expect(typeof visible === "function" ? visible() : visible).toBe(false);
-	});
-
-	it("福利码分组可被设置搜索检索到", () => {
-		const benefit = sectionGroups().find((g) => g.heading === "福利码");
-		const aliases = (benefit?.items?.[0] as { aliases?: string[] } | undefined)?.aliases ?? [];
-		for (const keyword of ["福利码", "领取", "福利", "会员"]) {
-			expect(aliases).toContain(keyword);
-		}
-		// 「兑换码」归独立兑换码分组，福利码不能再占用，避免搜索歧义
-		expect(aliases).not.toContain("兑换码");
-		expect(aliases).not.toContain("兑换");
-	});
-
-	it("兑换码分组可被设置搜索检索到", () => {
-		const redeem = sectionGroups().find((g) => g.heading === "兑换码");
-		const aliases = (redeem?.items?.[0] as { aliases?: string[] } | undefined)?.aliases ?? [];
-		for (const keyword of ["兑换码", "兑换", "激活码", "会员"]) {
-			expect(aliases).toContain(keyword);
+	it("订阅/邀请/兑换码/福利码分区已移除", () => {
+		const headings = sectionGroups().map((g) => g.heading);
+		for (const removed of ["当前订阅", "订阅方案", "邀请", "兑换码", "福利码"]) {
+			expect(headings).not.toContain(removed);
 		}
 	});
 

@@ -44,7 +44,7 @@ export interface PluginSettings {
 // PICKPEN_BASE_URL 支持环境变量覆盖，供本地联调指向自建后端）；
 // 编译后为字符串字面量，运行时无 process 访问。?? 兜底仅静态分析路径。
 // 为编译期常量，不随 data.json 持久化（设置面板只读展示）。
-export const BASE_URL = process.env.PICKPEN_BASE_URL ?? "https://api.pickpen.net/api";
+export const BASE_URL = process.env.PICKPEN_BASE_URL ?? "https://skill-chat.cn/pickpen/api";
 
 // 移动端官网收银台与定价页地址由后端 ListPlans 下发，插件不内置官网地址。
 
