@@ -1,8 +1,8 @@
-# Shen Sync Privacy Policy / 隐私政策
+# YYS Sync Privacy Policy / 隐私政策
 
 ## 中文
 
-本插件（`ob-sync`，显示名 Shen Sync）是一款 Obsidian 同步插件，连接到自建同步服务（`https://skill-chat.cn/pickpen/api`）。
+本插件（`yys-sync`，显示名 YYS Sync）是一款 Obsidian 同步插件，连接到自建同步服务（`https://skill-chat.cn/pickpen/api`）。
 
 ### 处理的数据
 
@@ -16,7 +16,7 @@
 
 ## English
 
-Shen Sync (`ob-sync`) is an Obsidian sync plugin that connects to a self-hosted sync service (`https://skill-chat.cn/pickpen/api`).
+YYS Sync (`yys-sync`) is an Obsidian sync plugin that connects to a self-hosted sync service (`https://skill-chat.cn/pickpen/api`).
 
 - Account and session data: email address, user identifier, access/refresh tokens, device identifier, plugin version.
 - Sync data: vault identifiers and names; file paths, contents, hashes, timestamps, file identifiers, snapshot metadata and retained history. For vaults with end-to-end encryption enabled, contents, file names and folder names are encrypted on-device before upload; the server stores only ciphertext and required metadata.

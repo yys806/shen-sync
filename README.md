@@ -1,6 +1,6 @@
-# Shen Sync
+# YYS Sync
 
-Obsidian 多设备同步插件（`id: ob-sync`）。基于 [Pickpen Sync](https://github.com/recurengine/pickpen)（MIT）改造：同步内核、端到端加密、冲突合并、历史版本全部沿用，订阅/付费相关功能已移除，云端指向自建服务器。
+Obsidian 多设备同步插件（`id: yys-sync`）。基于 [Pickpen Sync](https://github.com/recurengine/pickpen)（MIT）改造：同步内核、端到端加密、冲突合并、历史版本全部沿用，订阅/付费相关功能已移除，云端指向自建服务器。
 
 ## 功能
 
@@ -13,7 +13,7 @@ Obsidian 多设备同步插件（`id: ob-sync`）。基于 [Pickpen Sync](https:
 
 ## 使用
 
-1. 安装并启用本插件，打开设置 → **Shen Sync**
+1. 安装并启用本插件，打开设置 → **YYS Sync**
 2. 输入邮箱 → 获取验证码（邮箱收 6 位验证码）→ 登录（首次登录自动注册）
 3. 绑定仓库 → 新建仓库（默认开启端到端加密，需设置仓库密码）→ 等待首次同步完成
 

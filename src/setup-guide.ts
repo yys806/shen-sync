@@ -36,12 +36,12 @@ export class SetupGuideModal extends Modal {
 	onOpen(): void {
 		const { contentEl } = this;
 		const login = this.stage === "login";
-		this.setTitle(login ? "欢迎使用 Shen Sync" : "选择要绑定的仓库");
+		this.setTitle(login ? "欢迎使用 YYS Sync" : "选择要绑定的仓库");
 
 		if (login) {
 			contentEl.createDiv({
 				cls: "pickpen-setup-guide-message",
-				text: "Shen Sync 会把笔记同步到你账号下的仓库，多台设备共用同一份内容。开始前需要先登录，首次登录会自动注册，只需邮箱验证码。",
+				text: "YYS Sync 会把笔记同步到你账号下的仓库，多台设备共用同一份内容。开始前需要先登录，首次登录会自动注册，只需邮箱验证码。",
 			});
 			const steps = contentEl.createEl("ol", { cls: "pickpen-setup-guide-steps" });
 			steps.createEl("li", { text: "用邮箱验证码登录账号" });
