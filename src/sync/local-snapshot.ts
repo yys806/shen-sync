@@ -213,6 +213,20 @@ export class LocalSnapshotBuilder {
 		this.plainHashes.clear();
 		const files = ctx.vault.getFiles();
 		const disk = new Map<string, TFile>();
+		// 2026-12-25：Obsidian 不索引隐藏文件（vault.getFiles 看不到根目录 .nomedia），
+		// 但根目录 .nomedia 必须同步到手机（否则安卓相册把 vault 里的图片全收进相册）。
+		// filter 已专门放行根目录 .nomedia；这里用 adapter 单独探测，作为普通文件并入 disk。
+		try {
+			const dm = await ctx.vault.adapter.stat(".nomedia");
+			if (dm) {
+				disk.set(".nomedia", {
+					path: ".nomedia",
+					stat: { mtime: dm.mtime, size: dm.size },
+				} as unknown as TFile);
+			}
+		} catch {
+			/* 没有这个文件（非安卓或未创建）：忽略 */
+		}
 		const hashConcurrency = HASH_CONCURRENCY[ctx.isMobile ? "mobile" : "desktop"];
 
 		// 1. 过滤排除/超限，收集有效路径（TFile.stat 同步，无 Adapter I/O）
