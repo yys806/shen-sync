@@ -2,7 +2,7 @@
 import type { EnvConfig } from "./types";
 
 const config: EnvConfig = {
-	baseUrl: "https://api.pickpen.net/api",
+	baseUrl: "https://skill-chat.cn/pickpen/api",
 	desktopPollIntervalMs: 20_000,
 };
 

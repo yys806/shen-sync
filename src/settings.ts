@@ -88,17 +88,6 @@ export class PickpenSettingTab extends PluginSettingTab {
 				"同步配置文件", "主要设置", "外观", "主题", "CSS 片段", "快捷键", "核心插件", "第三方插件",
 				"已删除的文件", "删除", "恢复",
 			]),
-			this.sectionGroup("subscription-status", "当前订阅", "当前套餐、容量与到期时间", [
-				"订阅", "当前订阅", "当前档位", "套餐", "容量", "存储空间", "到期", "版本历史",
-			]),
-			this.sectionGroup("subscription-plans", "订阅方案", "可选套餐、价格与购买入口", [
-				"订阅", "订阅方案", "套餐", "升级", "购买", "支付", "二维码", "价格", "折扣",
-			]),
-			this.sectionGroup("invite", "邀请", "邀请码、邀请人数与邀请奖励进度", [
-				"邀请码", "邀请人数", "邀请充值", "邀请用户",
-			]),
-			this.redeemGroup(),
-			this.benefitGroup(),
 			// 正式渠道包（prod）不展示调试日志入口，搜索索引同步摘掉相关关键词（避免搜到却无此项）。
 			// 这里直接比较 process.env.PICKPEN_ENV（不提前赋给变量）：构建期 define 替换为字面量后，
 			// minify 才能常量折叠并剔除正式包里另一分支的关键词与 aliases
@@ -552,21 +541,6 @@ class PickpenSettingsView {
 					}
 				});
 			});
-			// 邀请码（选填，不持久化）：仅在该邮箱首次注册时被服务端采纳，已注册用户填写会被忽略
-			let inviteCode = "";
-			new Setting(accountSectionEl)
-				.setName("邀请码（选填）")
-				.setDesc("好友邀请你注册时填写；已有账号可留空")
-				.addText((text) => {
-					text.setPlaceholder("6 位数字").onChange((value) => {
-						inviteCode = value.replace(/\D/g, "").slice(0, 6);
-						// 过滤后可能与输入不同（例如粘贴带空格），回写保证界面与提交值一致
-						if (text.getValue() !== value) text.setValue(inviteCode);
-					});
-					text.inputEl.inputMode = "numeric";
-					text.inputEl.maxLength = 6;
-					text.inputEl.autocomplete = "off";
-				});
 			// 登录（登录即注册；loading 防重复提交，错误按网络/认证分类）
 			const loginSetting = new Setting(accountSectionEl).setName("登录").setDesc("账号不存在将自动注册（登录即注册）");
 			let busy = false;
@@ -579,7 +553,7 @@ class PickpenSettingsView {
 						busy = true;
 						btn.setDisabled(true).setButtonText("登录中…");
 						try {
-							await this.plugin.auth.login(settings.email, code, inviteCode);
+							await this.plugin.auth.login(settings.email, code);
 							await this.plugin.afterLogin(() => this.refreshIfActive()); // 同账号重登沿用绑定；否则打开仓库管理
 							this.refreshIfActive();
 						} catch (err) {
