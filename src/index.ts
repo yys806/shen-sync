@@ -69,6 +69,7 @@ import { Poller } from "./sync/poller";
 import { SnapshotRemote } from "./sync/remote";
 import { normalizeSelectiveSettings } from "./sync/selective";
 import { ReconcileSession } from "./sync/session";
+import { backoffMs } from "./sync/utils";
 
 const PICKPEN_ICON_ID = "pickpen-logo";
 // addIcon 接收 SVG 内部节点；源文件保留完整 <svg>，便于独立预览与编辑。
@@ -124,6 +125,9 @@ export default class PickpenPlugin extends Plugin {
 	private setupGuideShown = false;
 	/** 已卸载：在途的异步收尾（如手动同步回执）不再打扰用户 */
 	private unloaded = false;
+	/** 失败后的自动重试（自愈）：轮询只在 Head 变化时才触发 Session，失败后需要自己排一次重试 */
+	private errorRetryTimer: number | null = null;
+	private errorRetryCount = 0;
 	private settingTab!: PickpenSettingTab;
 	// accountBinding 本次会话的绑定记忆（账号 + vault_id）：登录后判定「同账号重登沿用绑定」vs「走选择流程」
 	private accountBinding: { email: string; vaultId: string } | null = null;
@@ -308,6 +312,7 @@ export default class PickpenPlugin extends Plugin {
 				});
 				this.handleStorageLimitState(s.storageLimitExceeded, s.storageLimitConfirmed);
 				this.healAccountPause(s.running, s.lastError);
+				this.handleErrorRetry(s.running, s.lastError, s.storageLimitExceeded);
 			},
 		});
 		this.localHint = new LocalHint(
@@ -948,6 +953,34 @@ export default class PickpenPlugin extends Plugin {
 		if (clear) this.resumeSync();
 	}
 
+	/**
+	 * 失败自愈：一轮同步以 lastError 收场后，Poller 只在 Head 变化时才触发新 Session，
+	 * 这里排一次退避重试（≈30s → 60s → 120s → 240s → 300s 封顶）；成功（lastError 清空）即重置计数。
+	 * 仅在自动同步开启、已登录绑定、未暂停、非容量超限时排。
+	 */
+	private handleErrorRetry(running: boolean, lastError: string, storageLimitExceeded: boolean): void {
+		if (!lastError && !running) {
+			if (this.errorRetryTimer !== null) {
+				window.clearTimeout(this.errorRetryTimer);
+				this.errorRetryTimer = null;
+			}
+			this.errorRetryCount = 0;
+			return;
+		}
+		if (!lastError || running) return;
+		if (!this.settings.autoSync || !this.settings.accessToken || !this.settings.vaultId) return;
+		if (syncState.pausedReason || storageLimitExceeded) return;
+		if (this.errorRetryTimer !== null) return;
+		this.errorRetryCount = Math.min(this.errorRetryCount + 1, 6);
+		const delay = backoffMs(this.errorRetryCount, 15_000, 300_000); // 第 1 次≈30s，上限 5 分钟
+		debugLog.info(`[pickpen] 同步失败后 ${Math.round(delay / 1000)}s 自动重试（第 ${this.errorRetryCount} 次）`);
+		this.errorRetryTimer = window.setTimeout(() => {
+			this.errorRetryTimer = null;
+			if (this.unloaded) return;
+			this.session.requestRun();
+		}, delay);
+	}
+
 	/** 暂停同步（登录失效/未绑定/仓库管理操作中） */
 	pauseSync(reason: string): void {
 		debugLog.info(`[pickpen] 暂停同步：${reason}`);
@@ -1474,6 +1507,10 @@ export default class PickpenPlugin extends Plugin {
 		delete (window as unknown as Record<string, unknown>).__pickpenDebug;
 		// 版本检查定时器不属于 Obsidian 生命周期；弹窗必须先放行关闭，否则卸载后仍被门闩挡住
 		this.clearVersionCheckTimer();
+		if (this.errorRetryTimer !== null) {
+			window.clearTimeout(this.errorRetryTimer);
+			this.errorRetryTimer = null;
+		}
 		this.dismissVersionModal();
 		// 卸载不会中断已启动的 Promise 链：必须显式停掉，否则旧实例会在「禁用→启用」
 		// 或插件更新后与新实例并存——并发同步同一仓库，并继续消耗两边共享的 refresh token

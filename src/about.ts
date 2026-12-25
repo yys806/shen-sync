@@ -6,8 +6,8 @@ import type PickpenPlugin from "./index";
 import { openCommunityPluginPage } from "./system-settings";
 import { shouldNotifyVersion } from "./version-check";
 
-const REPO_URL = "https://github.com/yys806/ob-sync";
-const ISSUES_URL = "https://github.com/yys806/ob-sync/issues";
+const REPO_URL = "https://github.com/yys806/shen-sync";
+const ISSUES_URL = "https://github.com/yys806/shen-sync/issues";
 
 // renderVersionStatus 版本状态行：仅有新版本或需要升级时出现，按钮直接打开社区插件页。
 function renderVersionStatus(root: HTMLElement, plugin: PickpenPlugin): void {
@@ -40,7 +40,7 @@ export function renderAboutAndFeedback(containerEl: HTMLElement, plugin: Pickpen
 	const introSetting = new Setting(root).setName("YYS Sync");
 	introSetting.descEl.createDiv({
 		cls: "pickpen-about-intro",
-		text: "Obsidian 笔记的多端快照同步插件（基于 YYS Sync，MIT 许可）：同一账号多设备同时使用、端到端加密、自动合并冲突并保留副本、支持版本历史与已删除文件恢复。",
+		text: "Obsidian 笔记的多端快照同步插件：同一账号多设备同时使用、端到端加密、自动合并冲突并保留副本、支持版本历史与已删除文件恢复。",
 	});
 
 	new Setting(root)

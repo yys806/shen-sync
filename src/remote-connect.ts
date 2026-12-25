@@ -35,6 +35,8 @@ export const ErrCode = {
 	SendCodeTooFrequent: 11004,               // 验证码发送过于频繁
 	WebLoginTicketInvalidOrExpired: 11005,    // 官网登录票据无效/过期/已消费
 	WebLoginTicketTooFrequent: 11006,         // 登录票据创建或兑换过于频繁
+	LicenseRequired: 11007,                   // 首次登录/未激活邮箱需要激活码（自建服务端）
+	InvalidLicense: 11008,                    // 激活码无效或已被使用（自建服务端）
 	InvalidOrMissingVault: 12001,       // vault_id 缺失/非法（历史约定按未授权处理）
 	InvalidPath: 12002,
 	InvalidVaultName: 12003,

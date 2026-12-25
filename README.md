@@ -14,7 +14,7 @@ YYS Sync is an Obsidian plugin that keeps your vault in sync across devices (Win
 ## Usage
 
 1. Install and enable YYS Sync, then open **Settings → YYS Sync**.
-2. Enter your email, select **Send code**, type the 6-digit code from your inbox, and sign in (the first sign-in creates your account).
+2. Enter your email. First-time users also enter an **activation code** (one-time, bound to your email and valid forever after) — the server only sends a login code after the activation code is accepted. Select **Send code**, type the 6-digit code from your inbox, and sign in (the first sign-in creates your account).
 3. Bind a vault, create a new vault (end-to-end encryption is on by default; choose a vault password), and wait for the first sync to finish.
 
 > The plugin connects to a self-hosted sync service (`https://skill-chat.cn/pickpen/api`). The server stores only ciphertext and sync metadata. Accounts are restricted to an email allowlist.
@@ -41,4 +41,4 @@ YYS Sync 是一款 Obsidian 多端同步插件（桌面端与移动端）。它�
 - 新建仓库默认开启端到端加密，文件内容、文件名与目录名在本机加密后上传，服务端只保存密文
 - 自动合并两端改动，只有改到同一处才保留冲突副本
 - 支持版本历史、已删除文件恢复、同步历史、选择性同步（文件类型 / 排除文件夹 / 配置分类）
-- 设置 → YYS Sync：邮箱验证码登录（首次登录自动注册）→ 绑定仓库 → 新建仓库并设置仓库密码 → 等待首次同步
+- 设置 → YYS Sync：邮箱 + 激活码（首次登录必填，一次性、绑定邮箱后长期有效）→ 获取验证码 → 登录（首次登录自动注册）→ 绑定仓库 → 新建仓库并设置仓库密码 → 等待首次同步

@@ -273,7 +273,13 @@ describe("pickpen-self server e2e", () => {
     });
     dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "pickpen-e2e-"));
     child = spawn(process.execPath, [process.env.PICKPEN_SERVER_BUNDLE || "D:/hermes/group/资产管理/code/pickpen-clone/server/dist/server.mjs"], {
-      env: { ...process.env, DATA_DIR: dataDir, PORT: String(PORT), PUBLIC_URL: `http://127.0.0.1:${PORT}` },
+      env: {
+        ...process.env,
+        DATA_DIR: dataDir,
+        PORT: String(PORT),
+        PUBLIC_URL: `http://127.0.0.1:${PORT}`,
+        ALLOWED_EMAILS: "e2e@example.com,e2e-enc@example.com",
+      },
       stdio: ["ignore", "pipe", "pipe"],
     });
     child.stderr!.on("data", (d) => console.error("[server]", String(d).trim()));

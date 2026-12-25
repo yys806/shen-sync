@@ -46,19 +46,25 @@ export class AuthManager {
 	}
 
 	// sendCode 发送登录验证码（服务端限流：邮箱、单 IP 与全局分别限量；触发返回 11004）
-	async sendCode(email: string): Promise<void> {
-		await this.client.userClient.sendCode({ type: SendCodeType.LOGIN, loginType: LoginType.EMAIL, email: email.trim() });
+	// licenseKey：首次登录 / 未激活邮箱必须提供（服务端走 phone 字段：EMAIL 登录下该字段预留未用）
+	async sendCode(email: string, licenseKey = ""): Promise<void> {
+		await this.client.userClient.sendCode({
+			type: SendCodeType.LOGIN,
+			loginType: LoginType.EMAIL,
+			email: email.trim(),
+			phone: licenseKey.trim(),
+		});
 	}
 
 	// login 邮箱验证码登录（登录即注册，服务端语义）；成功写双 token 落盘，失败抛错不写
-	// inviteCode 仅在该邮箱首次注册时被服务端采纳，已注册用户填写会被忽略
-	async login(email: string, code: string, inviteCode = ""): Promise<void> {
+	// licenseKey：首次登录 / 未激活邮箱需要（服务端走 inviteCode 字段，与激活码同义）
+	async login(email: string, code: string, licenseKey = ""): Promise<void> {
 		const resp = await this.client.userClient.login({
 			loginType: LoginType.EMAIL,
 			email: email.trim().toLowerCase(),
 			code: code.trim(),
 			deviceId: this.settings.deviceId,
-			inviteCode: inviteCode.trim(),
+			inviteCode: licenseKey.trim(),
 		});
 		this.settings.email = resp.email;
 		this.settings.userId = String(resp.userId);

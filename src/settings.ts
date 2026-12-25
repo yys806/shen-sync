@@ -299,6 +299,7 @@ class PickpenSettingsView {
 	private statusBlockedEl: HTMLElement | null = null;
 	/** 冲突副本入口：有存量时才显示（点开第一个，处理入口不在设置页） */
 	private statusConflictEl: HTMLAnchorElement | null = null;
+	private statusRetryEl: HTMLAnchorElement | null = null;
 	private readonly statusRefresh = new StatusRefresh(() => this.refreshStatusCard());
 	private statusListener = () => {
 		const status = deriveStatus(this.plugin.settings, syncState);
@@ -502,6 +503,16 @@ class PickpenSettingsView {
 						this.plugin.sessionStore.setEmail(settings.email); // 邮箱属会话域：只写设备本地
 					});
 			});
+			// 激活码（不持久化，仅登录用）：首次登录 / 未激活邮箱必须先填它，服务端校验通过后才发验证码
+			let licenseKey = "";
+			new Setting(accountSectionEl)
+				.setName("激活码")
+				.setDesc("首次登录必填（一次性，绑定邮箱后长期有效）；已激活的账号留空")
+				.addText((text) => {
+					text.inputEl.autocapitalize = "characters";
+					text.inputEl.spellcheck = false;
+					text.setPlaceholder("YYS-XXXX-XXXX-XXXX").onChange((value) => (licenseKey = value.trim()));
+				});
 			// 验证码（不持久化，仅登录用）
 			let code = "";
 			const codeSetting = new Setting(accountSectionEl).setName("验证码");
@@ -522,7 +533,7 @@ class PickpenSettingsView {
 				btn.setButtonText("获取验证码").onClick(async () => {
 					if (countdown > 0) return;
 					try {
-						await this.plugin.auth.sendCode(settings.email);
+						await this.plugin.auth.sendCode(settings.email, licenseKey);
 						new Notice("验证码已发送，请查收邮箱");
 						countdown = 60;
 						setButton();
@@ -553,7 +564,7 @@ class PickpenSettingsView {
 						busy = true;
 						btn.setDisabled(true).setButtonText("登录中…");
 						try {
-							await this.plugin.auth.login(settings.email, code);
+							await this.plugin.auth.login(settings.email, code, licenseKey);
 							await this.plugin.afterLogin(() => this.refreshIfActive()); // 同账号重登沿用绑定；否则打开仓库管理
 							this.refreshIfActive();
 						} catch (err) {
@@ -995,6 +1006,12 @@ class PickpenSettingsView {
 			evt.preventDefault();
 			this.openFirstConflictCopy();
 		});
+		// 出错时的「重试」入口：失败后轮询不会自动重试，给用户一个可点的重试按钮
+		this.statusRetryEl = content.createEl("a", { cls: "pickpen-status-conflict", href: "#" });
+		this.statusRetryEl.addEventListener("click", (evt) => {
+			evt.preventDefault();
+			this.plugin.session.requestManualRun();
+		});
 		this.refreshStatusCard();
 	}
 
@@ -1044,6 +1061,10 @@ class PickpenSettingsView {
 		const conflicts = syncState.conflictCopyPaths.length;
 		this.statusConflictEl!.textContent = conflicts > 0 ? `查看冲突副本（${conflicts}）` : "";
 		this.statusConflictEl!.hidden = conflicts === 0;
+		if (this.statusRetryEl) {
+			this.statusRetryEl.textContent = s.mod === "red" ? "重试同步" : "";
+			this.statusRetryEl.hidden = s.mod !== "red";
+		}
 	}
 }
 
@@ -1084,6 +1105,10 @@ function loginErrorMessage(err: unknown): string {
 			return "登录失败：邮箱或验证码格式错误";
 		case ErrCode.InvalidOrExpiredCode:
 			return "登录失败：验证码错误或已过期";
+		case ErrCode.LicenseRequired:
+			return "登录失败：首次登录需要填写激活码";
+		case ErrCode.InvalidLicense:
+			return "登录失败：激活码无效或已被使用";
 		case ErrCode.InviteCodeInvalid:
 			// 邀请码只在首次注册时校验；校验失败不会消费邮箱验证码，改对后可直接重试
 			return "登录失败：邀请码无效，请检查或清空后重试";
@@ -1099,6 +1124,10 @@ function sendCodeErrorMessage(err: unknown): string {
 			return "发送失败：邮箱格式错误";
 		case ErrCode.SendCodeTooFrequent:
 			return "发送过于频繁，请稍后再试";
+		case ErrCode.LicenseRequired:
+			return "发送失败：首次登录需要先填写激活码";
+		case ErrCode.InvalidLicense:
+			return "发送失败：激活码无效或已被使用";
 		default:
 			return "发送失败：网络不可达或服务端异常";
 	}
