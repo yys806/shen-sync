@@ -71,7 +71,7 @@ export function installHistoryFeature(plugin: PickpenPlugin): void {
 			menu.addItem((item) => {
 				item.setIcon("history");
 				item.setTitle(
-					!bound ? "Shen Sync 版本历史（需先登录并绑定仓库）" : fileId ? "Shen Sync 版本历史" : "Shen Sync 版本历史（文件尚未同步）",
+					!bound ? "YYS Sync 版本历史（需先登录并绑定仓库）" : fileId ? "YYS Sync 版本历史" : "YYS Sync 版本历史（文件尚未同步）",
 				);
 				if (!bound || !fileId) {
 					item.setDisabled(true);

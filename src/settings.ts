@@ -197,7 +197,7 @@ export class PickpenSettingTab extends PluginSettingTab {
 		return null;
 	}
 
-	/** 从 Ribbon、引导弹窗等入口打开 Obsidian 系统设置，选中 Shen Sync 并聚焦指定区域；返回是否成功打开。 */
+	/** 从 Ribbon、引导弹窗等入口打开 Obsidian 系统设置，选中 YYS Sync 并聚焦指定区域；返回是否成功打开。 */
 	openInSystemSettings(options?: { focus?: SettingsFocus }): boolean {
 		const focus = options?.focus;
 		this.focusRequest = focus ? { target: focus, expiresAt: Date.now() + FOCUS_TTL_MS } : null;
@@ -235,7 +235,7 @@ interface ObsidianSettingsController {
 /** Obsidian 尚未公开声明设置控制器类型；集中封装并保留缺失接口时的安全降级。 */
 export function openPluginSettings(app: App, pluginId: string): boolean {
 	if (!openSettingsTab(app, pluginId)) {
-		new Notice("无法自动打开设置，请在 Obsidian 系统设置中选择 Shen Sync");
+		new Notice("无法自动打开设置，请在 Obsidian 系统设置中选择 YYS Sync");
 		return false;
 	}
 	return true;
@@ -862,7 +862,7 @@ class PickpenSettingsView {
 
 		new Setting(containerEl)
 			.setName("调试日志")
-			.setDesc("开启后记录并显示 Shen Sync 的脱敏诊断日志；不会收集 Obsidian 或其他插件的控制台输出")
+			.setDesc("开启后记录并显示 YYS Sync 的脱敏诊断日志；不会收集 Obsidian 或其他插件的控制台输出")
 			.addToggle((t) =>
 					t.setValue(!!settings.debugLog).onChange(async (on) => {
 					settings.debugLog = on;
