@@ -24,10 +24,10 @@ export class StorageLimitModal extends Modal {
 	}
 
 	onOpen(): void {
-		this.setTitle("YYS Sync 云端存储已满");
+		this.setTitle("Shen Sync 云端存储已满");
 		this.contentEl.createDiv({
 			cls: "pickpen-storage-limit-message",
-			text: "新改动暂时无法上传，但本地笔记不会丢失。扩充容量后，YYS Sync 会自动恢复同步。",
+			text: "新改动暂时无法上传，但本地笔记不会丢失。扩充容量后，Shen Sync 会自动恢复同步。",
 		});
 
 		const actions = new Setting(this.contentEl).setName("处理方式");
@@ -46,7 +46,7 @@ export class StorageLimitModal extends Modal {
 				);
 		} else {
 			actions
-				.setDesc("请在桌面端 Obsidian 的 YYS Sync 设置中升级套餐。")
+				.setDesc("请在桌面端 Obsidian 的 Shen Sync 设置中升级套餐。")
 				.addButton((button) => button.setButtonText("知道了").setCta().onClick(() => this.close()));
 		}
 	}

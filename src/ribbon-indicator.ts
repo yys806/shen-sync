@@ -3,7 +3,7 @@
 import type { SetupStage } from "./setup-guide";
 
 export const RIBBON_SYNC_ICON = "refresh-cw";
-export const RIBBON_SYNC_TITLE = "YYS Sync";
+export const RIBBON_SYNC_TITLE = "Shen Sync";
 
 /** 徽标语义：容量超限 > 有阻塞文件 > 有本地待同步改动 */
 export type RibbonBadgeState = "none" | "pending" | "blocked" | "storage";
@@ -77,5 +77,5 @@ export function ribbonLabel(input: RibbonLabelInput): string {
 	if (input.lastSyncAt) {
 		parts.push(`最后同步 ${new Date(input.lastSyncAt).toLocaleTimeString("zh-CN", { hour12: false })}`);
 	}
-	return parts.length > 0 ? `YYS Sync：${parts.join(" ｜ ")}` : "YYS Sync";
+	return parts.length > 0 ? `Shen Sync：${parts.join(" ｜ ")}` : "Shen Sync";
 }

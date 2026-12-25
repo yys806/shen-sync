@@ -37,10 +37,10 @@ export function renderAboutAndFeedback(containerEl: HTMLElement, plugin: Pickpen
 
 	renderVersionStatus(root, plugin);
 
-	const introSetting = new Setting(root).setName("YYS Sync");
+	const introSetting = new Setting(root).setName("Shen Sync");
 	introSetting.descEl.createDiv({
 		cls: "pickpen-about-intro",
-		text: "Obsidian 笔记的多端快照同步插件（基于 YYS Sync，MIT 许可）：同一账号多设备同时使用、端到端加密、自动合并冲突并保留副本、支持版本历史与已删除文件恢复。",
+		text: "Obsidian 笔记的多端快照同步插件（基于 Shen Sync，MIT 许可）：同一账号多设备同时使用、端到端加密、自动合并冲突并保留副本、支持版本历史与已删除文件恢复。",
 	});
 
 	new Setting(root)

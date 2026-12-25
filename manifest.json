@@ -1,9 +1,9 @@
 {
-	"id": "yys-sync",
-	"name": "YYS Sync",
-	"version": "1.0.4",
+	"id": "shen-sync",
+	"name": "Shen Sync",
+	"version": "1.0.5",
 	"minAppVersion": "1.13.0",
-	"description": "多设备同步笔记与云端快照，支持端到端加密、版本历史、智能冲突合并与冲突副本。Sync notes across Windows, macOS, iOS, and Android with optional end-to-end encryption (E2EE), version history, smart conflict merging, and conflict copies.",
+	"description": "Sync notes across devices with optional end-to-end encryption, version history, conflict merging, and conflict copies.",
 	"author": "Leo Yu",
 	"authorUrl": "https://github.com/yys806",
 	"isDesktopOnly": false

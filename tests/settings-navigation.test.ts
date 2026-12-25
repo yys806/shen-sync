@@ -10,7 +10,7 @@ describe("系统设置导航", () => {
 		noticeMessages().length = 0;
 	});
 
-	it("先打开系统设置，再选中 YYS Sync 插件页", () => {
+	it("先打开系统设置，再选中 Shen Sync 插件页", () => {
 		const calls: string[] = [];
 		const app = {
 			setting: {
@@ -28,7 +28,7 @@ describe("系统设置导航", () => {
 		const app = {} as App;
 
 		expect(openPluginSettings(app, "pickpen")).toBe(false);
-		expect(noticeMessages()).toEqual(["无法自动打开设置，请在 Obsidian 系统设置中选择 YYS Sync"]);
+		expect(noticeMessages()).toEqual(["无法自动打开设置，请在 Obsidian 系统设置中选择 Shen Sync"]);
 	});
 
 	it("关闭设置页：调用宿主控制器，接口缺失时静默降级（跳转仍应发生）", () => {
